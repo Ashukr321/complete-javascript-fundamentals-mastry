@@ -6,26 +6,33 @@
 
 ---
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/mind-map-dark.svg">
+  <img src="./diagrams/mind-map-light.svg" width="1040" alt="Mind map of every topic in Fundamentals and Interview Questions. The Topics table below links to the same pages.">
+</picture>
+
+<sub>Diagrams made with <a href="https://github.com/tt-a1i/archify">Archify</a> (Apache-2.0, see <a href="https://github.com/Ashukr321/complete-javascript-fundamentals-mastry/tree/main/diagrams">diagrams/</a>).</sub>
+
 ## Topics
 
-| #  | Topic                        | Key Points                                          |
-|----|------------------------------|-----------------------------------------------------|
-| 1  | Data Type                    | Primitive (stack) vs Reference (heap)                |
-| 2  | Variable                     | `var`, `let`, `const`, hoisting, TDZ                 |
-| 3  | Type Coercion                | Implicit vs Explicit conversion                      |
-| 4  | Template Literal             | Backticks, interpolation, multi-line                 |
-| 5  | Truthy & Falsy               | 8 falsy values, everything else truthy               |
-| 6  | Destructuring                | Array `[]`, Object `{}`, rest, default, rename       |
-| 7  | Parameters vs Arguments      | Rest `...`, default params, arguments object         |
-| 8  | Optional Chaining            | `?.` safe access, returns `undefined` not error      |
-| 9  | Equality & Comparison        | `==` (coercion) vs `===` (strict)                    |
-| 10 | Strict Mode                  | ES5, safer code, no duplicates, restricted keywords  |
-| 11 | Nullish Coalescing           | `??` operator                                        |
-| 12 | Ternary Operator             | `condition ? a : b`                                  |
-| 13 | Shadowing                    | Inner scope variable hides outer                     |
-| 14 | Short-circuit Evaluation     | `&&` and `\|\|` early exit                           |
-| 15 | Loop & Iteration             | `for`, `for...in`, `for...of`, `while`, `do...while` |
-| 16 | typeof vs instanceof         | Type checking approaches                             |
+| #  | Topic | Key Points | [Interview](./01_Interview_Questions/README.md) |
+|----|-------|------------|-----------|
+| 1  | [Data Type](#data-type) | Primitive (stack) vs Reference (heap) | [Questions](./01_Interview_Questions/01-data-type.md) |
+| 2  | [Variable](#variable) | `var`, `let`, `const`, hoisting, TDZ | [Questions](./01_Interview_Questions/02-variable.md) |
+| 3  | [Type Coercion](#type-coercion) | Implicit vs Explicit conversion | [Questions](./01_Interview_Questions/03-type-coercion.md) |
+| 4  | [Template Literal](#template-literal) | Backticks, interpolation, multi-line | [Questions](./01_Interview_Questions/04-template-literal.md) |
+| 5  | [Truthy & Falsy](#truthy--falsy-values) | 8 falsy values, everything else truthy | [Questions](./01_Interview_Questions/05-truthy-falsy.md) |
+| 6  | [Destructuring](#destructuring) | Array `[]`, Object `{}`, rest, default, rename | [Questions](./01_Interview_Questions/06-destructuring.md) |
+| 7  | [Parameters vs Arguments](#parameters-vs-arguments) | Rest `...`, default params, arguments object | [Questions](./01_Interview_Questions/07-parameters-vs-arguments.md) |
+| 8  | [Optional Chaining](#optional-chaining) | `?.` safe access, returns `undefined` not error | [Questions](./01_Interview_Questions/08-optional-chaining.md) |
+| 9  | [Equality & Comparison](#equality--comparison) | `==` (coercion) vs `===` (strict) | [Questions](./01_Interview_Questions/09-equality-comparison.md) |
+| 10 | [Strict Mode](#strict-mode) | ES5, safer code, no duplicates, restricted keywords | [Questions](./01_Interview_Questions/10-strict-mode.md) |
+| 11 | [Nullish Coalescing](#nullish-coalescing) | `??` operator | [Questions](./01_Interview_Questions/11-nullish-coalescing.md) |
+| 12 | [Ternary Operator](#ternary-operator) | `condition ? a : b` | [Questions](./01_Interview_Questions/12-ternary-operator.md) |
+| 13 | [Shadowing](#shadowing) | Inner scope variable hides outer | [Questions](./01_Interview_Questions/13-shadowing.md) |
+| 14 | [Short-circuit Evaluation](#short-circuit-evaluation) | `&&` and `\|\|` early exit | [Questions](./01_Interview_Questions/14-short-circuit-evaluation.md) |
+| 15 | [Loop & Iteration](#loop--iteration) | `for`, `for...in`, `for...of`, `while`, `do...while` | [Questions](./01_Interview_Questions/15-loop-iteration.md) |
+| 16 | [typeof vs instanceof](#typeof-vs-instanceof) | Type checking approaches | [Questions](./01_Interview_Questions/16-typeof-vs-instanceof.md) |
 
 ---
 
@@ -153,7 +160,19 @@ JavaScript stops evaluating an expression as soon as the final result is already
 
 ## Loop & Iteration
 - **For Loop** — most commonly used looping mechanism, iterates using `(initialization; condition; increment/decrement)`
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./diagrams/for-loop-dark.svg">
+    <img src="./diagrams/for-loop-light.svg" width="888" alt="For loop flow: initialize, then condition, code, increment or decrement, and back to condition.">
+  </picture>
+
+  <details>
+  <summary>Text version</summary>
+
   - Flow: initialize → condition → code → increment/decrement → condition → code → ...
+
+  </details>
+
 - **Iterable** — a value/object whose elements can be accessed one by one; implements the `Symbol.iterator` method
 - **For Of Loop** — used to iterate over the values of an iterable
 - **For In Loop** — used to iterate over an object/array and get the keys

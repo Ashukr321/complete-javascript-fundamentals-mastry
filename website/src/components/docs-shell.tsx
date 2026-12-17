@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import { SidebarNav } from "./sidebar-nav";
 import { SearchPalette } from "./search-palette";
 import { ThemeToggle } from "./theme-toggle";
+import { ZoomControls } from "./zoom-controls";
 import type { NavCategory } from "./nav-types";
 
 const noopSubscribe = () => () => {};
@@ -88,7 +89,8 @@ export function DocsShell({ nav, children }: { nav: NavCategory[]; children: Rea
             {mod} K
           </kbd>
         </button>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          <ZoomControls />
           <ThemeToggle />
         </div>
       </header>
@@ -104,7 +106,7 @@ export function DocsShell({ nav, children }: { nav: NavCategory[]; children: Rea
             <SidebarNav nav={nav} />
           </div>
         </aside>
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="min-w-0 flex-1 wrap-break-word [zoom:var(--zoom,100%)]">{children}</main>
       </div>
 
       {/* Mobile: off-canvas drawer. */}

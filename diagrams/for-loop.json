@@ -1,0 +1,18 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": { "title": "For loop flow", "output": "for-loop.html", "legend": { "mode": "hidden" } },
+  "mainPath": ["initialize", "condition", "code", "update"],
+  "states": [
+    { "id": "initialize", "type": "start", "label": "Initialize" },
+    { "id": "condition", "type": "decision", "label": "Condition" },
+    { "id": "code", "type": "active", "label": "Code" },
+    { "id": "update", "type": "active", "label": "Increment", "sublabel": "or decrement" }
+  ],
+  "transitions": [
+    { "from": "initialize", "to": "condition" },
+    { "from": "condition", "to": "code" },
+    { "from": "code", "to": "update" },
+    { "from": "update", "to": "condition" }
+  ]
+}

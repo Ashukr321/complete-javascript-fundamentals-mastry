@@ -78,6 +78,9 @@ describe("content loader (real notes, no category folders)", () => {
     const docs = c.getAllDocs();
     expect(docs[0]).toMatchObject({ slug: "fundamentals", title: "Overview" });
     expect(c.getDoc("fundamentals/destructuring")?.title).toBe("Destructuring");
+    // README anchors point at the section's page.
+    expect(docs[0].body).toContain("](/fundamentals/loop-iteration)");
+    expect(docs[0].body).not.toContain("](#");
     expect(c.getDoc("fundamentals/nullish-coalescing")?.body).toContain("??");
   });
 

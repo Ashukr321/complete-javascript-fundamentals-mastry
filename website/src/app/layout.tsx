@@ -55,6 +55,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="theme" strategy="beforeInteractive">
           {`try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`}
         </Script>
+        {/* Restore the saved zoom before first paint; limits match components/zoom-controls.tsx. */}
+        <Script id="zoom" strategy="beforeInteractive">
+          {`try{var z=Number(localStorage.getItem("zoom"));if(z>=70&&z<=160&&z%10===0)document.documentElement.style.setProperty("--zoom",z+"%")}catch(e){}`}
+        </Script>
         {children}
         <SwRegister />
       </body>
