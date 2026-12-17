@@ -302,6 +302,7 @@ function build(): Content {
     if (d.isIndex && d.dir) fileToSlug.set(d.dir, d.slug);
   }
 
+  const slugs = new Set(drafts.map((d) => d.slug));
   const docs: Doc[] = drafts.map(({ raw, ...d }) => {
     const linked = new Set<string>();
     const img = (src: string) => {
@@ -315,10 +316,13 @@ function build(): Content {
       chunk
         // `<...>` destinations may contain spaces.
         .replace(/!\[([^\]]*)\]\(\s*(?:<([^>]+)>|([^)\s]+))((?:\s+"[^"]*")?)\s*\)/g, (_, alt, a, b, t) => `![${alt}](${img(a ?? b)}${t})`)
-        .replace(/(<img\b[^>]*?\bsrc=)(["'])(.*?)\2/gi, (_, pre, q, src) => `${pre}${q}${img(src)}${q}`)
+        .replace(/(<(?:img|source)\b[^>]*?\bsrc(?:set)?=)(["'])(.*?)\2/gi, (_, pre, q, src) => `${pre}${q}${img(src)}${q}`)
         .replace(/(?<!!)\[([^\]]*)\]\(\s*(?:<([^>]+)>|([^)\s]+))(?:\s+"[^"]*")?\s*\)/g, (whole, text, a, b) => {
           const href: string = a ?? b;
           const [target, hash] = href.split("#");
+          // README sections are separate pages here. slugify also folds GitHub's double dashes ("loop--iteration").
+          const section = !target && hash && d.file === rootReadme && join(d.categorySlug, slugify(hash));
+          if (section && slugs.has(section)) return `[${text}](/${section})`;
           if (isExternal(href) || !/\.md$/i.test(target)) return whole;
           const rel = resolveRel(d.dir, target);
           const slug = rel && (fileToSlug.get(rel) ?? fileToSlug.get(rel.replace(/\/readme\.md$/i, "")));

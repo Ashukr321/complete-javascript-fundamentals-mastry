@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { MindMap } from "@/components/diagram";
 import { getAllDocs, getCategories } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
@@ -26,6 +27,9 @@ export default function Home() {
           Start reading <ArrowRight className="size-4" />
         </Link>
       )}
+
+      <h2 className="mt-12 text-xl font-semibold tracking-tight">Mind map</h2>
+      <MindMap />
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.length > 1
